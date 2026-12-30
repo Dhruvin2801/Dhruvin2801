@@ -5,11 +5,11 @@
 ## Projects
 
 <p>
-<a href="https://github.com/Dhruvin2801/ScmMandi"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/coldlens-dark.svg"><img src="assets/coldlens-light.svg" width="410" alt="ColdLens: where cold storage pays"></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/akeno-dark.svg"><img src="assets/akeno-light.svg" width="410" alt="Akeno: ask a crowd of simulated people, on a globe"></picture>
 <a href="https://github.com/Dhruvin2801/OVIP-Oil-Volatility-Intelligence-Platform"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ovip-dark.svg"><img src="assets/ovip-light.svg" width="410" alt="OVIP: oil volatility forecasting"></picture></a>
 <a href="https://github.com/Dhruvin2801/GlobalCharge-EV-Strategy"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/globalcharge-dark.svg"><img src="assets/globalcharge-light.svg" width="410" alt="GlobalCharge: EV market strategy"></picture></a>
+<a href="https://github.com/Dhruvin2801/ScmMandi"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/coldlens-dark.svg"><img src="assets/coldlens-light.svg" width="410" alt="ColdLens: where cold storage pays"></picture></a>
 <a href="https://github.com/Dhruvin2801/BDT"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/shivalik-dark.svg"><img src="assets/shivalik-light.svg" width="410" alt="Shivalik Woodcraft: cloud ERP prototype"></picture></a>
-<a href="https://github.com/Dhruvin2801/TrashDNA"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/trashdna-dark.svg"><img src="assets/trashdna-light.svg" width="410" alt="TrashDNA: recycling classifier"></picture></a>
 <a href="https://github.com/Dhruvin2801/ItTechies-Simulation-App"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/digital-twin-dark.svg"><img src="assets/digital-twin-light.svg" width="410" alt="Supply chain digital twin"></picture></a>
 </p>
 

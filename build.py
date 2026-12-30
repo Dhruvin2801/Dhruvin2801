@@ -44,14 +44,18 @@ def ev(t):
     s += f'<path d="M384 52l-9 20h8l-4 18 13-24h-8l5-14z" fill="{t["hot"]}" class="v"/>'
     return "@keyframes b{0%{transform:scaleX(0)}30%,100%{transform:scaleX(1)}}.b{transform-origin:24px 0;animation:b 6s cubic-bezier(.2,.8,.2,1) infinite}@keyframes v{50%{opacity:.35}}.v{animation:v 1.5s infinite}", s
 
-def trash(t):
-    s = f'<g class="i"><path d="M72 28h14v12c0 6 9 9 9 20v42q0 7-7 7H70q-7 0-7-7V60c0-11 9-14 9-20z" fill="{t["soft"]}" stroke="{t["ink"]}" stroke-width="2.2"/><path d="M63 70h32v18H63z" fill="{t["mute"]}" opacity=".5"/></g>'
-    s += f'<path d="M42 38V22h16M100 22h16v16M116 100v16h-16M58 116H42v-16" fill="none" stroke="{t["hot"]}" stroke-width="2.5"/><rect class="s" x="42" y="67" width="74" height="2.5" fill="{t["hot"]}"/>'
-    s += f'<path d="M138 69h58" stroke="{t["mute"]}" stroke-width="2" stroke-dasharray="4 5" class="r"/>'
-    for i, n in enumerate(("Paper","Plastic","Metal")):
-        x = 214+i*62; c = t["hot"] if i == 1 else t["mute"]
-        s += f'<g{" class=p" if 0 else ""}><path d="M{x} 50h48l-5 50h-38z" fill="{c if i==1 else "none"}" fill-opacity=".18" stroke="{c}" stroke-width="2.2"/><path {"class=\"o\"" if i==1 else ""} d="M{x-3} 45h54" stroke="{c}" stroke-width="3.5"/><text x="{x+24}" y="117" font-size="11" text-anchor="middle" fill="{c}">{n}</text></g>'
-    return "@keyframes s{0%,100%{transform:translateY(-42px)}50%{transform:translateY(42px)}}.s{animation:s 3s ease-in-out infinite}@keyframes r{to{stroke-dashoffset:-18}}.r{animation:r 1s linear infinite}@keyframes o{0%,40%,90%,100%{transform:none}55%,78%{transform:rotate(-24deg)}}.o{transform-origin:273px 45px;animation:o 3s infinite}", s
+def akeno(t):
+    # a turning globe, the crowd it asks, and the counted split of their answers
+    s = f'<circle cx="86" cy="69" r="48" fill="{t["hot"]}" fill-opacity=".1" stroke="{t["hot"]}" stroke-width="2.2"/><path d="M38 69H134M45 45H127M45 93H127" stroke="{t["hot"]}" stroke-width="1.3" opacity=".6"/>'
+    for i in range(4):
+        s += f'<ellipse class="g" style="animation-delay:{-i*1.5:.1f}s" cx="86" cy="69" rx="48" ry="48" fill="none" stroke="{t["hot"]}" stroke-width="1.3" vector-effect="non-scaling-stroke"/>'
+    s += f'<path d="M144 69h30" stroke="{t["mute"]}" stroke-width="2" stroke-dasharray="4 5" class="r"/>'
+    random.seed(7)
+    for i in range(36):
+        x, y = 196+(i%12)*16.6, 26+(i//12)*24; yes = random.random() < .62
+        s += f'<g class="{"y" if yes else "n"}" style="animation-delay:{(i%12)*.07:.2f}s" fill="{t["hot"] if yes else t["mute"]}"><circle cx="{x:.1f}" cy="{y}" r="3.4"/><path d="M{x-5:.1f} {y+12}a5 6.5 0 0 1 10 0z"/></g>'
+    s += f'<rect x="190" y="104" width="194" height="9" rx="3" fill="{t["soft"]}"/><rect class="b" x="190" y="104" width="120" height="9" rx="3" fill="{t["hot"]}"/>'
+    return "@keyframes g{from{transform:scaleX(1)}to{transform:scaleX(-1)}}.g{transform-origin:86px 69px;animation:g 6s linear infinite}@keyframes r{to{stroke-dashoffset:-18}}.r{animation:r 1.2s linear infinite}@keyframes y{0%,8%{opacity:.25}22%,100%{opacity:1}}.y,.n{animation:y 7s infinite}@keyframes b{0%,20%{transform:scaleX(0)}40%,100%{transform:scaleX(1)}}.b{transform-origin:190px 0;animation:b 7s ease-out infinite}", s
 
 def wood(t):
     xs = [58, 156, 254, 352]; s = f'<path d="M58 60H352" stroke="{t["line"]}" stroke-width="3"/>'
@@ -72,11 +76,11 @@ def twin(t):
     return "@keyframes r{to{stroke-dashoffset:-18}}.r{animation:r 1.2s linear infinite}@keyframes f{0%,100%{transform:scaleY(1)}60%{transform:scaleY(.2)}}.f{animation:f 5s ease-in-out infinite}", s
 
 CARDS = [
- ("coldlens", coldlens, "ColdLens", ("Where cold storage pays, from 1.42M", "government market-day records."), "Python, Streamlit"),
+ ("akeno", akeno, "Akeno", ("Ask a question on a globe and a crowd", "of simulated people answers it."), "Vue, CesiumJS, Python"),
  ("ovip", ovip, "OVIP: Oil Volatility", ("Spots calm and crisis regimes in oil", "markets and forecasts volatility."), "Python, scikit-learn"),
  ("globalcharge", ev, "GlobalCharge EV Strategy", ("Ranks EV markets by resilience for a", "$100M capital-allocation case."), "Jupyter Notebook, Random Forest"),
+ ("coldlens", coldlens, "ColdLens", ("Where cold storage pays, from 1.42M", "government market-day records."), "Python, Streamlit"),
  ("shivalik", wood, "Shivalik Woodcraft ERP", ("Cloud ERP prototype for a hypothetical", "14-person home-décor workshop."), "Python, n8n, Docker"),
- ("trashdna", trash, "TrashDNA", ("Photograph packaging, get the material,", "the right bin and reward points."), "Python, CLIP, Streamlit"),
  ("digital-twin", twin, "Supply Chain Digital Twin", ("Simulates stock across service centres", "to test local buffer limits."), "Python, Streamlit, Plotly"),
 ]
 OUT.mkdir(exist_ok=True)
